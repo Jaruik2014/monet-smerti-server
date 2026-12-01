@@ -248,7 +248,7 @@ wss.on('connection', (ws) => {
       let tw = null;
       room.set.forEach((c) => { const q = players.get(c); if (q && q.id === to) tw = c; });
       if (!tw) return;
-      if (d.type === 'pvph') send(tw, { type: 'pvph', from: id, name: p.name, d: Math.min(big(d.d), 1e12) });
+      if (d.type === 'pvph') send(tw, { type: 'pvph', from: id, name: p.name, d: Math.min(big(d.d), 1e12), w: d.w ? 1 : 0 });
       else send(tw, { type: 'pvpk', from: id, name: p.name });
     } else if (typeof d.type === 'string' && d.type.slice(0, 2) === 'c_') {
       clanMsg(ws, p, d);
